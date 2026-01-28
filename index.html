@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Layout</title>
+
+ <style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:linear-gradient(120deg,#e9eef5,#fdfefe);
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);
+    padding:20px 10px;
+    text-align:center;
+    color:white;
+    box-shadow:0 4px 10px rgba(0,0,0,.3);
+}
+
+header h2{margin:0;font-size:32px;letter-spacing:1px}
+header h3{margin:5px 0 0;font-weight:normal}
+
+/* TOP NAV */
+ul.nav{
+    display:flex;
+    list-style:none;
+    margin:0;
+    padding:0;
+    background:#111;
+    justify-content:center;
+}
+
+ul.nav li{position:relative}
+
+ul.nav li a{
+    display:block;
+    color:white;
+    padding:14px 20px;
+    text-decoration:none;
+    transition:.3s;
+    font-weight:500;
+}
+
+ul.nav li a:hover{
+    background:#00bcd4;
+    color:black;
+}
+
+/* DROPDOWN */
+ul.nav li ul{
+    display:none;
+    position:absolute;
+    background:#222;
+    list-style:none;
+    padding:0;
+    margin:0;
+    top:100%;
+    left:0;
+    min-width:180px;
+    border-radius:0 0 10px 10px;
+    overflow:hidden;
+    z-index:99;
+}
+
+ul.nav li ul li a{padding:12px}
+
+ul.nav li:hover ul{display:block}
+
+/* MAIN LAYOUT */
+section.navside{
+    float:left;
+    width:22%;
+    min-height:1000px;
+    background:linear-gradient(180deg,#1e1e2f,#12121d);
+    padding:20px;
+}
+
+/* SIDEBAR */
+.navside ul{list-style:none;padding:0;margin:0}
+
+.navside ul li a{
+    display:block;
+    padding:14px;
+    margin-bottom:10px;
+    background:#2a2a40;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+    box-shadow:0 4px 8px rgba(0,0,0,.4);
+}
+
+.navside ul li a:hover{
+    background:#00bcd4;
+    color:black;
+    transform:translateX(5px);
+}
+
+/* CONTENT AREA */
+article{
+    float:left;
+    width:78%;
+    padding:40px;
+    background:white;
+    min-height:1000px;
+    border-radius:20px 0 0 0;
+    box-shadow:-5px 0 15px rgba(0,0,0,.1);
+    animation:fade .4s ease;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+article h2{
+    color:#2c5364;
+    border-bottom:3px solid #00bcd4;
+    display:inline-block;
+    padding-bottom:6px;
+}
+
+article p, article li{
+    font-size:16px;
+    line-height:1.7;
+}
+
+/* QUIZ BUTTONS */
+.q button{
+    width:100%;
+    padding:12px;
+    margin:6px 0;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#f0f0f0;
+    transition:.2s;
+}
+
+.q button:hover{background:#ddd}
+
+/* FOOTER */
+footer{
+    background:#111;
+    padding:12px;
+    text-align:center;
+    color:white;
+    clear:both;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>SDIHS</h2>
+    <h3 style="font-size:18px;">Santo Domingo Integrated High School</h3>
+</header>
+
+<ul class="nav">
+    <li><a onclick="loadHome()">Home</a></li>
+
+    <li>
+    <a>Activities</a>
+    <ul>
+        <li><a onclick="loadActivity(1)">Activity 1</a></li>
+        <li><a onclick="loadActivity(2)">Activity 2</a></li>
+        <li><a onclick="loadActivity(3)">Activity 3</a></li>
+    </ul>
+</li>
+
+    <li>
+        <a>Assessment</a>
+        <ul>
+            <li><a onclick="loadQuiz(1)">Quiz 1</a></li>
+            <li><a onclick="loadQuiz(2)">Quiz 2</a></li>
+        </ul>
+    </li>
+
+    <li><a onclick="loadContent('4')">Reference</a></li>
+
+    <li>
+        <a>About</a>
+        <ul>
+            <li><a onclick="loadAbout('Pasion')">Pasion</a></li>
+            <li><a onclick="loadAbout('Cole')">Cole</a></li>
+            <li><a onclick="loadAbout('Naling')">Naling</a></li>
+            <li><a onclick="loadAbout('Guillang')">Guillang</a></li>
+<li><a onclick="loadAbout('Delo santos')">Delos Santos</a></li>
+        </ul>
+    </li>
+</ul>
+
+<section class="navside">
+    <ul>
+        <li><a onclick="loadContent('1')">Content</a></li>
+        <li><a onclick="loadContent('2')">Objectives</a></li>
+        <li><a onclick="loadContent('3')">Legal Basis</a></li>
+        <li><a onclick="loadContent('4')">References</a></li>
+    <li>
+    <a onclick="loadGame()">RPS Game</a>
+</li>
+</ul>
+</section>
+
+<article id="content">
+    <h2>WELCOME SDIHS!</h2>
+    <p>Batang Santo likas na Mabait, Matalino, at Aktibo!</p>
+</article>
+
+<footer>
+    &copy; Fourth Year Students 2025–2026
+</footer>
+
+<script>
+function loadHome() {
+    document.getElementById("content").innerHTML = `
+<h2>MISSION:</h2>
+<p>
+To promote the right of every Filipino to quality, equitable, culture-based,
+and complete basic education where students learn in a child-friendly,
+gender-sensitive, safe, and motivating environment.
+</p>
+
+<h2>VISION:</h2>
+<p>
+We dream of Filipinos who passionately love their country and whose values and
+competencies enable them to realize their full potential and contribute
+meaningfully to building the nation.
+</p>
+
+<h2>CORE VALUES:</h2>
+<p>
+MAKA-DIYOS<br>
+MAKA-TAO<br>
+MAKA-KALIKASAN<br>
+MAKA-BANSA
+</p>
+`;
+}
+
+function loadActivity(num) {
+
+    if (num === 1) {
+        document.getElementById("content").innerHTML = `
+<h2>ACTIVITY 1: Understanding the Game Rules</h2>
+
+<p><b>Objective:</b> To understand how Rock Paper Scissors works.</p>
+
+<p><b>Instructions:</b></p>
+<ol>
+<li>List the three choices in the game.</li>
+<li>Explain when the player wins, loses, or draws.</li>
+<li>Write your answers in your notebook.</li>
+</ol>
+
+<p><b>Expected Output:</b> Short written explanation of the game rules.</p>
+`;
+    }
+
+    else if (num === 2) {
+        document.getElementById("content").innerHTML = `
+<h2>ACTIVITY 2: Basic JavaScript Logic</h2>
+
+<p><b>Objective:</b> To apply if-else conditions in the game.</p>
+
+<p><b>Instructions:</b></p>
+<ol>
+<li>Study how the game decides who wins.</li>
+<li>Draw a simple flowchart of the decision process.</li>
+<li>Identify where if, else if, and else are used.</li>
+</ol>
+
+<p><b>Expected Output:</b> Simple flowchart of the game logic.</p>
+`;
+    }
+
+    else if (num === 3) {
+        document.getElementById("content").innerHTML = `
+<h2>ACTIVITY 3: ICT Reviewer Question Making</h2>
+
+<p><b>Objective:</b> To create ICT questions for the game reviewer.</p>
+
+<p><b>Instructions:</b></p>
+<ol>
+<li>Create at least 5 ICT or coding questions.</li>
+<li>Each question must have 4 choices.</li>
+<li>Mark the correct answer.</li>
+<li>Questions should be related to HTML, CSS, or JavaScript.</li>
+</ol>
+
+<p><b>Expected Output:</b> Set of multiple-choice ICT questions to be added in the game.</p>
+`;
+    }
+
+}
+
+function loadQuiz(num) {
+
+    if (num === 1) {
+        document.getElementById("content").innerHTML = `
+<h2>QUIZ 1: Rock Paper Scissors & ICT Basics</h2>
+
+<div class="q">
+<p>1. What happens when the player loses to the AI?</p>
+<button onclick="checkAnswer(this,false)">A. The game closes</button><br>
+<button onclick="checkAnswer(this,true)">B. A question will appear</button><br>
+<button onclick="checkAnswer(this,false)">C. The computer restarts</button><br>
+<button onclick="checkAnswer(this,false)">D. The player wins</button>
+</div><br>
+
+<div class="q">
+<p>2. Which language is used to make the game interactive?</p>
+<button onclick="checkAnswer(this,false)">A. HTML</button><br>
+<button onclick="checkAnswer(this,false)">B. CSS</button><br>
+<button onclick="checkAnswer(this,true)">C. JavaScript</button><br>
+<button onclick="checkAnswer(this,false)">D. Python</button>
+</div><br>
+
+<div class="q">
+<p>3. What are the three choices in the game?</p>
+<button onclick="checkAnswer(this,true)">A. Rock, Paper, Scissors</button><br>
+<button onclick="checkAnswer(this,false)">B. Fire, Water, Grass</button><br>
+<button onclick="checkAnswer(this,false)">C. Sword, Shield, Bow</button><br>
+<button onclick="checkAnswer(this,false)">D. Up, Down, Left</button>
+</div><br>
+
+<div class="q">
+<p>4. What does CSS control on the website?</p>
+<button onclick="checkAnswer(this,false)">A. Questions</button><br>
+<button onclick="checkAnswer(this,true)">B. Design and colors</button><br>
+<button onclick="checkAnswer(this,false)">C. Game rules</button><br>
+<button onclick="checkAnswer(this,false)">D. Internet connection</button>
+</div><br>
+
+<div class="q">
+<p>5. What is the main purpose of this project?</p>
+<button onclick="checkAnswer(this,false)">A. Just for playing</button><br>
+<button onclick="checkAnswer(this,true)">B. Reviewing ICT using a game</button><br>
+<button onclick="checkAnswer(this,false)">C. Watching videos</button><br>
+<button onclick="checkAnswer(this,false)">D. Chatting online</button>
+</div>
+`;
+    }
+
+    else {
+        document.getElementById("content").innerHTML = `
+<h2>QUIZ 2: Game-Based Learning</h2>
+
+<div class="q">
+<p>1. When does the question appear in the game?</p>
+<button onclick="checkAnswer(this,false)">A. When the player wins</button><br>
+<button onclick="checkAnswer(this,true)">B. When the player loses</button><br>
+<button onclick="checkAnswer(this,false)">C. When it is a draw</button><br>
+<button onclick="checkAnswer(this,false)">D. When the player exits</button>
+</div><br>
+
+<div class="q">
+<p>2. What type of questions appear after losing?</p>
+<button onclick="checkAnswer(this,false)">A. Math only</button><br>
+<button onclick="checkAnswer(this,false)">B. Science only</button><br>
+<button onclick="checkAnswer(this,true)">C. ICT and coding questions</button><br>
+<button onclick="checkAnswer(this,false)">D. History questions</button>
+</div><br>
+
+<div class="q">
+<p>3. Which part of the website controls the game rules?</p>
+<button onclick="checkAnswer(this,false)">A. HTML</button><br>
+<button onclick="checkAnswer(this,true)">B. JavaScript</button><br>
+<button onclick="checkAnswer(this,false)">C. CSS</button><br>
+<button onclick="checkAnswer(this,false)">D. Browser</button>
+</div><br>
+
+<div class="q">
+<p>4. Why is the game effective as a reviewer?</p>
+<button onclick="checkAnswer(this,true)">A. It is fun and interactive</button><br>
+<button onclick="checkAnswer(this,false)">B. It has long readings</button><br>
+<button onclick="checkAnswer(this,false)">C. It has no design</button><br>
+<button onclick="checkAnswer(this,false)">D. It has no questions</button>
+</div><br>
+
+<div class="q">
+<div class="q">
+<p>5. What should the player do after answering incorrectly?</p>
+<button onclick="checkAnswer(this,false)">A. Quit the game</button><br>
+<button onclick="checkAnswer(this,true)">B. Review the lesson and try again</button><br>
+<button onclick="checkAnswer(this,false)">C. Close the website</button><br>
+<button onclick="checkAnswer(this,false)">D. Ignore the mistake</button>
+</div>
+`;
+    }
+}
+
+function checkAnswer(btn, isCorrect) {
+
+    const buttons = btn.parentElement.querySelectorAll("button");
+
+    buttons.forEach(b=>{
+        b.style.backgroundColor="#eee";
+        b.style.color="black";
+    });
+
+    if(isCorrect){
+        btn.style.backgroundColor="green";
+        btn.style.color="white";
+    }else{
+        btn.style.backgroundColor="red";
+        btn.style.color="white";
+    }
+}
+
+function loadAbout(name) {
+
+    const profiles = {
+        "Cole": {
+            fullname: "Denzil Matthew Cole",
+            address: "House",
+            fb: "https://www.facebook.com/share/1Czp2ULYN8/"
+        },
+        "Naling": {
+            fullname: "John Rey Naling",
+            address: "Sitio Muzon, Puting Kahoy, Silang, Cavite",
+            fb: "https://www.facebook.com/share/1H7fAen53t/"
+        },
+        "Pasion": {
+            fullname: "Elijah Alrey Pasion",
+            address: "Bahay nila",
+            fb: "https://www.facebook.com/share/17RohyXP2o/"
+        },
+        "Guillang": {
+            fullname: "Shyla Guillang",
+            address: "Ewan",
+            fb: "https://www.facebook.com/shyla.guillang"
+        }, 
+        "Delo santos": {
+            fullname: "Ronald Delos Santos",
+            address: "bahay sa carmen",
+            fb: "https://www.facebook.com/share/1SfwRiNL2P/"
+        }
+    };
+
+    const person = profiles[name];
+
+    document.getElementById("content").innerHTML = `
+<h2>ABOUT THE DEVELOPER</h2>
+<p>
+<b>Name:</b>
+<a href="${person.fb}" target="_blank">${person.fullname}</a><br><br>
+<b>Address:</b> ${person.address}
+</p>
+`;
+}
+
+function loadContent(section) {
+    const content = document.getElementById("content");
+
+    if (section === '1') {
+        content.innerHTML = `
+<h2>CONTENT</h2>
+<p> TITLE: <br> Game On, Code On: A Study on AI-Enhanced Gamification for ICT Reviewer Development. </p> 
+
+<p> EXPECTED OUTPUT <br> An entertaining reviewer for students. It's a website where ICT/IT students can review coding concepts, but with a twist: it's a game — rock, paper, scissors, where the human plays against a system-based AI. The human clicks on their choice (rock, paper, scissors) at the same time as the AI makes its choice. This is where the review or learning begins: if the human wins by defeating the AI, they simply win. However, if the human loses, a question will pop up for them; it will either be multiple-choice or identification. The questions will only be about ICT or coding. Every time the answer is wrong, there will be an animation of an explosion. </p>`;
+    }
+    else if (section === '2') {
+        content.innerHTML = `
+<h2>OBJECTIVES</h2>
+<p><b>Objectives:</b><br>  
+1. To apply basic HTML, CSS, and JavaScript skills in creating an interactive  
+Rock Paper Scissors game.<br><br>  
+  
+2. To enhance the learning and problem-solving skills of Grade 10 students  
+through ICT-based quiz questions.<br><br>  
+  
+3. To promote interest and engagement in ICT and programming using a  
+game-based learning approach.  
+</p>  
+  
+<p><b>Target:</b><br>  
+ICT Students<br>  
+IT Students  
+</p>  `;
+    }
+    else if (section === '3') {
+        content.innerHTML = `
+<h2>LEGAL BASIS</h2>
+ <p> Legal Basis: <br>
+This project is based on Republic Act No. 10533 (Enhanced Basic Education Act of 2013) and DepEd policies promoting ICT education. It is a Grade 10 student-made project that applies basic programming skills and complies with the Data Privacy Act and Intellectual Property Code of the Philippines. </p>`;
+    }
+    else if (section === '4') {
+        content.innerHTML = `
+<h2>REFERENCES</h2>
+<p> Rhodora Manalo - <br> Assessments/Outputs for ICT Students <br><br>
+
+We did the rest - <br>
+The idea of ROCK PAPER SCISSORS is came from our group to make a fun reviewer not just only reading, also when did u lose one question is going to pop up that also our idea.  </p>`;
+    }
+}
+
+function loadGame(){
+    document.getElementById("content").innerHTML = `
+<iframe src="RPS.html"
+style="
+width:100%;
+height:1000px;
+border:none;
+border-radius:12px;
+box-shadow:0 0 15px rgba(0,0,0,.5);
+">
+</iframe>
+`;
+}
+</script>
+
+</body>
+</html>
